@@ -1,0 +1,4 @@
+interface:
+  display_name: "FactSet Earnings Insight Ingestion"
+  short_description: "Discover and archive FactSet Earnings Insight PDFs"
+  default_prompt: "Use $factset-earnings-insight-ingestion and ask whether I want to backfill, find the latest report, or sync before running it."

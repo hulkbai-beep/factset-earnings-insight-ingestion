@@ -1,0 +1,19 @@
+# Downloaded FactSet reports and generated archive state
+/factset_earnings/
+/raw/
+/manifest/
+/logs/
+*.pdf
+*.part
+*.tmp
+
+# Python-generated files and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local configuration and operating-system files
+.env
+.DS_Store
+Thumbs.db
