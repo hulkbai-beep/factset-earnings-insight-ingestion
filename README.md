@@ -1,16 +1,16 @@
-# FactSet Earnings Insight Ingestion
+# 📊 FactSet Earnings Insight Ingestion
 
 This Codex skill discovers, validates, downloads, and archives weekly FactSet Earnings Insight PDF reports. It supports historical backfills, latest-report lookup, and incremental synchronization without assuming that publication must occur on Friday.
 
 The skill does not extract metrics from PDFs, calculate earnings scores, or build dashboards. Its responsibility is to maintain a trustworthy raw PDF archive for downstream workflows.
 
-## Repository data policy
+## 🔒 Repository data policy
 
 This repository contains only the Codex skill instructions, Python implementation, documentation, and mocked tests. It does not contain downloaded FactSet PDFs, generated manifests, logs, or other ingested data.
 
 The included `.gitignore` excludes the default `factset_earnings/` archive, raw PDF directories, manifests, logs, temporary downloads, and all PDF files. Keep real ingestion output outside version control.
 
-## What the skill can do
+## ✨ What the skill can do
 
 ### Backfill
 
@@ -43,7 +43,7 @@ Incrementally update an existing archive through an as-of date.
 - Skip network requests for weeks that already contain a validated archived report.
 - Use a 21-day bootstrap window when the archive is empty.
 
-## Discovery and validation rules
+## 🔍 Discovery and validation rules
 
 Candidate URLs follow this pattern:
 
@@ -69,7 +69,7 @@ temporary file -> PDF validation -> SHA256 -> atomic rename
 
 Valid existing raw files are validated, hashed, and reused. They are not downloaded again unless `--force` is explicitly supplied.
 
-## Using the skill in Codex
+## 🤖 Using the skill in Codex
 
 Ask Codex to run the FactSet Earnings Insight ingestion skill. When the operation and dates are not already provided, the skill presents this menu:
 
@@ -102,7 +102,7 @@ Run Latest as of 2026-08-15.
 Sync the archive through 2026-08-31.
 ```
 
-## Using the CLI
+## 💻 Using the CLI
 
 Use Python 3.10 or newer. The implementation uses only the Python standard library.
 
@@ -160,7 +160,7 @@ python -m scripts.factset sync `
 
 If `--output-dir` is relative, it is resolved relative to the current working directory. Supplying an absolute path makes the archive location unambiguous.
 
-## Archive layout
+## 📁 Archive layout
 
 For `--output-dir C:\data\factset_earnings`, the skill creates:
 
@@ -205,7 +205,7 @@ The operational audit records URL checks and weekly skips. Result values include
 
 If different report dates unexpectedly produce the same SHA256, both dated reports remain archived. The collision is recorded in `discovery_checks.csv` and `logs/duplicate_sha256.log` for investigation.
 
-## Idempotency and safe reruns
+## ♻️ Idempotency and safe reruns
 
 Backfill and Sync are safe to rerun.
 
@@ -215,7 +215,7 @@ Backfill and Sync are safe to rerun.
 - A stopped run can be resumed by running the same command again.
 - Sync does not miss earlier transient failures after a newer report is archived.
 
-## Running the tests
+## 🧪 Running the tests
 
 The test suite lives beside the implementation under `scripts/tests/`:
 
@@ -235,7 +235,7 @@ The tests create auto-cleaned temporary archives and inject mocked HTTP clients.
 python -m unittest discover -s scripts/tests -v
 ```
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 ### Every candidate returns `HTTP_ERROR`
 
